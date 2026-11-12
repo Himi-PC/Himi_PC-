@@ -43,29 +43,33 @@
     ["Хими, таймер на 5 минут", "Таймер на 5 мин. запущен."],
     ["Хими, глуши донаты в играх", "Буду глушить донаты, пока идёт игра."],
     ["Хими, сделай клип", "Клип готов, ссылка в буфере обмена."],
+    ["Хими, включи фильм Брат", "Включаю «Брат». Полный экран — «Хими, на весь экран»."],
     ["Хими, что такое чёрная дыра?", "Область, где гравитация так сильна, что даже свет не может её покинуть."],
     ["Хими, сколько осталось?", "Осталось 3 мин. 12 сек."],
   ];
   const PLACEHOLDER = input.textContent;
-  const MAX_MESSAGES = 6;
+  const MAX_MESSAGES = 5;
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   const add = (who, text) => {
+    // Как в чате Хими: подпись «Хими» с огоньком над её ответом, свои реплики — справа
     const el = document.createElement("div");
     el.className = `msg ${who}`;
     if (who === "himi") {
-      const b = document.createElement("b");
-      b.textContent = "Хими";
-      el.appendChild(b);
+      const i = document.createElement("i");
+      i.textContent = "Хими";
+      el.appendChild(i);
     }
-    el.appendChild(document.createTextNode(text));
+    const p = document.createElement("p");
+    p.textContent = text;
+    el.appendChild(p);
     chat.appendChild(el);
     while (chat.children.length > MAX_MESSAGES) chat.firstElementChild.remove();
   };
   const setStatus = (busy) => {
     if (!status) return;
     status.classList.toggle("busy", busy);
-    statusText.textContent = busy ? "Распознаю…" : "Слушаю · точный слух";
+    statusText.textContent = busy ? "Распознаю…" : "Слушаю";
   };
   const resetInput = () => { input.className = "aw-placeholder"; input.textContent = PLACEHOLDER; };
 

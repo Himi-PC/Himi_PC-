@@ -9,7 +9,7 @@
   <meta name="description" content="Himi PC — голосовой ассистент для Windows: управляет компьютером, играми из Steam, OBS и Twitch. Речь распознаётся прямо на вашем ПК.">
   <meta name="theme-color" content="#08080F">
   <link rel="icon" href="assets/logo.ico">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261112">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -48,27 +48,28 @@
         </div>
         <p class="hero-note">Бесплатный тариф без ограничений по времени. Регистрация не нужна.</p>
       </div>
-      <!-- Окно программы: как Himi PC выглядит на самом деле (client/ui/app.py) -->
+      <!-- Окно программы: как Himi PC выглядит на самом деле (новый интерфейс, client/ui_web) -->
       <div class="app-window" role="img" aria-label="Окно программы Himi PC: пример диалога с голосовыми командами">
         <div class="aw-title">
-          <span class="aw-name">Himi PC</span>
+          <img src="assets/logo_64.png" alt=""><span class="aw-name">Himi PC</span>
           <span class="aw-controls" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span>
         </div>
         <div class="aw-body">
           <aside class="aw-side" aria-hidden="true">
-            <div class="aw-brand">Himi PC<small>голосовой ассистент</small></div>
+            <div class="aw-brand"><img src="assets/logo_64.png" alt=""><span>Himi PC<small>голосовой ассистент</small></span></div>
             <div class="aw-menu">
-              <span class="on">◉ Ассистент</span>
-              <span>◎ Кабинет</span>
-              <span>⚙ Настройки</span>
+              <span><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</span>
+              <span class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Чат</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Настройки</span>
             </div>
-            <div class="aw-status" id="awStatus"><span class="aw-dot"></span><span id="awStatusText">Слушаю · точный слух</span></div>
+            <div class="aw-status" id="awStatus"><span class="aw-dot"></span><span id="awStatusText">Слушаю</span></div>
           </aside>
           <div class="aw-main">
             <div class="aw-head" aria-hidden="true">
-              <b>Ассистент</b>
-              <span class="aw-chip">ИИ: 37 / 3000</span>
-              <span class="aw-chip pink">Стример</span>
+              <b>Чат</b>
+              <span class="aw-chip neon">ИИ: 37 из 1000</span>
+              <span class="aw-chip">Платный</span>
             </div>
             <div class="aw-chat" id="chat" aria-hidden="true"></div>
             <div class="aw-input" aria-hidden="true">
@@ -93,7 +94,7 @@
         <article class="card feature reveal"><div class="icon">🎮</div><h3>Игры и программы</h3>
           <p>«Запусти доту», «открой дискорд» — Хими найдёт игру в библиотеке Steam или любую программу из меню «Пуск».</p></article>
         <article class="card feature cyan reveal"><div class="icon">🎵</div><h3>Музыка и видео</h3>
-          <p>Пауза, следующий трек, громкость, «моя волна» в Яндекс Музыке, поиск фильма на Кинопоиске и видео на YouTube.</p></article>
+          <p>«Включи фильм Брат», «включи видео про котиков» — Хими сама найдёт и запустит. Пауза, треки, громкость, «моя волна» в Яндекс Музыке.</p></article>
         <article class="card feature pink reveal"><div class="icon">⏱</div><h3>Таймеры поверх игры</h3>
           <p>Отсчёт в углу экрана поверх игр, клики проходят сквозь него. «Сколько осталось?» — ответит голосом.</p></article>
         <article class="card feature reveal"><div class="icon">💬</div><h3>Умные ответы</h3>
@@ -348,6 +349,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261112"></script>
 </body>
 </html>
