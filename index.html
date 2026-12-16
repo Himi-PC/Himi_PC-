@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Himi PC — голосовой ассистент для компьютера</title>
   <meta name="description" content="Himi PC — голосовой ассистент для Windows: управляет компьютером, играми из Steam, OBS и Twitch. Речь распознаётся прямо на вашем ПК.">
-  <meta name="theme-color" content="#08080F">
+  <meta name="theme-color" content="#0b0910">
   <link rel="icon" href="assets/logo.ico">
-  <link rel="stylesheet" href="style.css?v=20261216-9">
+  <link rel="stylesheet" href="landing.css?v=20261216-12">
 </head>
-<body>
+<body class="landing">
 <a class="skip" href="#main">К содержанию</a>
 <div class="glow" aria-hidden="true"></div>
 
@@ -40,13 +40,13 @@
     <div class="wrap">
       <div class="hero-copy">
         <div class="badge">Windows 10 / 11 · версия 1.1.2</div>
-        <h1>Скажите <span class="grad">«Хими»</span> — и компьютер сделает остальное</h1>
+        <h1>Скажите <span class="grad">«Хими»</span>.<br> Компьютер услышит.</h1>
         <p class="lead">Голосовой ассистент, который запускает игры и программы, управляет музыкой, OBS и Twitch-каналом, ставит таймеры поверх игры и отвечает на вопросы. Речь распознаётся прямо на вашем ПК.</p>
         <div class="hero-actions">
-          <a class="btn" href="#download">Скачать · бесплатно</a>
-          <a class="btn btn-ghost" href="#pricing">Тарифы</a>
+          <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.2.exe" download>Скачать для Windows</a>
+          <a class="btn btn-ghost" href="#discover">Посмотреть возможности</a>
         </div>
-        <p class="hero-note">Бесплатный тариф без ограничений по времени. Регистрация не нужна.</p>
+        <p class="hero-note">Windows x64 · 482 МБ · базовые команды без регистрации</p>
       </div>
       <div class="hero-stage">
         <div class="hero-halo" aria-hidden="true">
@@ -106,23 +106,22 @@
         <p>Большинство команд выполняются мгновенно и без интернета — Хими не ждёт облако, чтобы сделать громче.</p>
       </div>
       <div class="grid grid-3">
-        <article class="card feature reveal"><div class="icon">🎮</div><h3>Игры и программы</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🎮</div><h3>Игры и программы</h3>
           <p>«Запусти доту», «открой дискорд» — Хими найдёт игру в библиотеке Steam или любую программу из меню «Пуск».</p></article>
-        <article class="card feature cyan reveal"><div class="icon">🎵</div><h3>Музыка и видео</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">🎵</div><h3>Музыка и видео</h3>
           <p>«Включи фильм Брат», «включи видео про котиков» — Хими сама найдёт и запустит. Пауза, треки, громкость, «моя волна» в Яндекс Музыке.</p></article>
-        <article class="card feature pink reveal"><div class="icon">⏱</div><h3>Таймеры поверх игры</h3>
+        <article class="card feature pink timed-feature reveal"><div class="timer-preview" aria-hidden="true"><span>04:58</span></div><div class="icon" aria-hidden="true">⏱</div><h3>Таймеры поверх игры</h3>
           <p>Отсчёт в углу экрана поверх игр, клики проходят сквозь него. «Сколько осталось?» — ответит голосом.</p></article>
-        <article class="card feature reveal"><div class="icon">💬</div><h3>Умные ответы</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">💬</div><h3>Умные ответы</h3>
           <p>На платных тарифах Хими отвечает на любые вопросы и помнит последние реплики разговора.</p></article>
-        <article class="card feature cyan reveal"><div class="icon">📁</div><h3>Файлы и сайты</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">📁</div><h3>Файлы и сайты</h3>
           <p>Создать папку или файл на рабочем столе, найти папку по всему диску, открыть сайт, загуглить, сделать скриншот.</p></article>
-        <article class="card feature pink reveal"><div class="icon">🫶</div><h3>Поддержка в игре</h3>
+        <article class="card feature pink reveal"><div class="icon" aria-hidden="true">🫶</div><h3>Поддержка в игре</h3>
           <p>Если вы кричите в микрофон, Хими скажет пару спокойных слов. Включается в настройках — по желанию.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- ============ демо ============ -->
   <section class="discover" id="discover" aria-labelledby="discover-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -254,6 +253,7 @@
     </div>
   </section>
 
+  <!-- ============ демо ============ -->
   <section class="demo">
     <div class="wrap">
       <div class="section-head reveal">
@@ -291,13 +291,13 @@
         <p>Хими управляет трансляцией голосом, пока вы играете: без альт-табов и лишних кнопок.</p>
       </div>
       <div class="grid grid-2">
-        <article class="card feature reveal"><div class="icon">🎥</div><h3>OBS Studio</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🎥</div><h3>OBS Studio</h3>
           <p>Запуск и остановка стрима и записи, смена сцен по названию: «смени сцену на отошёл».</p></article>
-        <article class="card feature cyan reveal"><div class="icon">🟣</div><h3>Twitch</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">🟣</div><h3>Twitch</h3>
           <p>Клипы одной фразой, бан и таймаут, сообщения в чат, автомодерация мата, оскорблений, флуда и капса.</p></article>
-        <article class="card feature pink reveal"><div class="icon">🔕</div><h3>Донаты</h3>
+        <article class="card feature pink reveal"><div class="icon" aria-hidden="true">🔕</div><h3>Донаты</h3>
           <p>«Заглуши донаты» — звук алертов DonationAlerts, StreamElements и других выключается, анимация остаётся. Может делать это сам, пока идёт игра.</p></article>
-        <article class="card feature reveal"><div class="icon">🧠</div><h3>3000 ИИ-запросов</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🧠</div><h3>3000 ИИ-запросов</h3>
           <p>В три раза больше запросов к ИИ и повышенный лимит частоты — для долгих эфиров.</p></article>
       </div>
     </div>
@@ -425,10 +425,10 @@
   <section class="download" id="download">
     <div class="wrap">
       <div class="card reveal">
-        <div class="dl-icon" aria-hidden="true">⬇</div>
+        <img class="dl-icon" src="assets/logo_160.png" alt="" width="80" height="80" loading="lazy">
         <div>
           <h2 class="mb-tight">Himi PC для Windows</h2>
-          <p class="meta">Версия 1.1.2 · установщик 482 МБ · всё нужное уже внутри: ничего не придётся докачивать с других сайтов</p>
+          <p class="meta">Версия 1.1.2 · Windows 10 и 11 (64-бит) · установщик .exe, 482 МБ</p>
         </div>
         <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.2.exe" download>Скачать</a>
       </div>
@@ -445,10 +445,11 @@
         <div class="card reveal">
           <h3>Что нужно знать</h3>
           <ul>
+            <li>Скачайте и запустите HimiPC-Setup-1.1.2.exe. Для базовых команд достаточно выбрать микрофон.</li>
             <li>Права администратора не нужны</li>
             <li>«Точный слух» скачивается кнопкой в настройках — только с сервера Himi</li>
             <li>Обновления подписаны: подменить их нельзя</li>
-            <li>Интернет нужен для ИИ, входа в аккаунт, погоды, поиска и Twitch — остальные команды работают без сети</li>
+            <li>Для базовых команд Windows интернет не нужен. Он нужен для онлайн-сервисов, например почты, Telegram, ИИ и погоды.</li>
           </ul>
         </div>
       </div>
@@ -459,7 +460,6 @@
   <section id="faq">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Вопросы</div>
         <h2>Частые вопросы</h2>
       </div>
       <div class="faq">
