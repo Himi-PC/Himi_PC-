@@ -9,9 +9,9 @@
   <meta name="description" content="Как настроить Himi PC под свой компьютер и задачу: игра, стрим, съёмка, слабый ПК. Что делать, если Хими плохо слышит.">
   <meta name="theme-color" content="#08080F">
   <link rel="icon" href="assets/logo.ico">
-  <link rel="stylesheet" href="style.css?v=20261216">
+  <link rel="stylesheet" href="style.css?v=20261216-13">
 </head>
-<body>
+<body class="guide-page">
 <div class="glow" aria-hidden="true"></div>
 <header class="header">
   <div class="wrap">
@@ -41,11 +41,11 @@
     <h2 id="requirements">Системные требования</h2>
     <p>В режиме точного слуха Хими занимает около 2,6 ГБ оперативной памяти. На ПК с 8 ГБ для игр и стрима выбирайте экономный слух. Процессор она почти не нагружает: работает с пониженным приоритетом и уступает игре.</p>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th>Режим «Слух»</th><th>Память Хими</th><th>Кому подходит</th></tr></thead>
-        <tbody>
-          <tr><td>Авто / Большой Vosk</td><td>≈ 2,6 ГБ</td><td>ПК от 12–16 ГБ — лучший слух</td></tr>
-          <tr><td>Экономный</td><td>≈ 1 ГБ</td><td>ПК на 8 ГБ, тяжёлые игры + OBS</td></tr>
+      <table role="table" aria-labelledby="requirements">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Режим «Слух»</th><th scope="col" role="columnheader">Память Хими</th><th scope="col" role="columnheader">Кому подходит</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Авто / Большой Vosk</th><td role="cell" data-label="Память Хими"><span>≈ 2,6 ГБ</span></td><td role="cell" data-label="Кому подходит"><span>ПК от 12–16 ГБ — лучший слух</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Экономный</th><td role="cell" data-label="Память Хими"><span>≈ 1 ГБ</span></td><td role="cell" data-label="Кому подходит"><span>ПК на 8 ГБ, тяжёлые игры + OBS</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -71,17 +71,17 @@
     <h2 id="scenarios">Сценарии</h2>
     <p>Найдите свою ситуацию и поставьте так. Менять можно в любой момент.</p>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th>Сценарий</th><th>Микрофон</th><th>Слух</th><th>Чувствительность</th><th>Что ещё включить</th></tr></thead>
-        <tbody>
-          <tr><td>Дома, работа и учёба</td><td>любой, лучше гарнитура</td><td>Авто</td><td>50–60</td><td>профиль «режим работа» (Платный)</td></tr>
-          <tr><td>Игра в наушниках</td><td>гарнитура по имени</td><td>Авто; на 8 ГБ — Экономный</td><td>45–55</td><td>таймер поверх игры; «Поддержка», если нужна</td></tr>
-          <tr><td>Игра со звуком в колонках</td><td>гарнитура или направленный микрофон</td><td>Авто</td><td>40–50</td><td>шумоподавление; колонки тише голоса</td></tr>
-          <tr><td>Стрим</td><td>тот же, что в OBS</td><td>Авто</td><td>45–55</td><td>OBS WebSocket, глушение донатов в играх (Стример)</td></tr>
-          <tr><td>Съёмка видео, длинные монологи</td><td>гарнитура или петличка</td><td>Авто</td><td>50</td><td>имя — только в начале команды</td></tr>
-          <tr><td>Тихий встроенный микрофон ноутбука</td><td>встроенный по имени</td><td>Авто</td><td>65–80</td><td>шумоподавление; сидите ближе к экрану</td></tr>
-          <tr><td>Слабый ПК (8 ГБ и меньше)</td><td>любой</td><td>Экономный</td><td>50–60</td><td>Распознавание: «Обычная · small»</td></tr>
-          <tr><td>Рядом говорят люди или ТВ</td><td>гарнитура</td><td>Авто</td><td>35–45</td><td>редкое кодовое слово</td></tr>
+      <table role="table" aria-labelledby="scenarios">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Сценарий</th><th scope="col" role="columnheader">Микрофон</th><th scope="col" role="columnheader">Слух</th><th scope="col" role="columnheader">Чувствительность</th><th scope="col" role="columnheader">Что ещё включить</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Дома, работа и учёба</th><td role="cell" data-label="Микрофон"><span>любой, лучше гарнитура</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>50–60</span></td><td role="cell" data-label="Что ещё включить"><span>профиль «режим работа» (Платный)</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Игра в наушниках</th><td role="cell" data-label="Микрофон"><span>гарнитура по имени</span></td><td role="cell" data-label="Слух"><span>Авто; на 8 ГБ — Экономный</span></td><td role="cell" data-label="Чувствительность"><span>45–55</span></td><td role="cell" data-label="Что ещё включить"><span>таймер поверх игры; «Поддержка», если нужна</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Игра со звуком в колонках</th><td role="cell" data-label="Микрофон"><span>гарнитура или направленный микрофон</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>40–50</span></td><td role="cell" data-label="Что ещё включить"><span>шумоподавление; колонки тише голоса</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Стрим</th><td role="cell" data-label="Микрофон"><span>тот же, что в OBS</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>45–55</span></td><td role="cell" data-label="Что ещё включить"><span>OBS WebSocket, глушение донатов в играх (Стример)</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Съёмка видео, длинные монологи</th><td role="cell" data-label="Микрофон"><span>гарнитура или петличка</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>50</span></td><td role="cell" data-label="Что ещё включить"><span>имя — только в начале команды</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Тихий встроенный микрофон ноутбука</th><td role="cell" data-label="Микрофон"><span>встроенный по имени</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>65–80</span></td><td role="cell" data-label="Что ещё включить"><span>шумоподавление; сидите ближе к экрану</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Слабый ПК (8 ГБ и меньше)</th><td role="cell" data-label="Микрофон"><span>любой</span></td><td role="cell" data-label="Слух"><span>Экономный</span></td><td role="cell" data-label="Чувствительность"><span>50–60</span></td><td role="cell" data-label="Что ещё включить"><span>Распознавание: «Обычная · small»</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Рядом говорят люди или ТВ</th><td role="cell" data-label="Микрофон"><span>гарнитура</span></td><td role="cell" data-label="Слух"><span>Авто</span></td><td role="cell" data-label="Чувствительность"><span>35–45</span></td><td role="cell" data-label="Что ещё включить"><span>редкое кодовое слово</span></td></tr>
         </tbody>
       </table>
     </div>

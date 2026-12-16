@@ -349,3 +349,46 @@ section { padding: 80px 0; }
 .ml-auto{margin-left:auto}
 .m-0{margin:0}
 .mb-tight{margin-bottom:.2em}
+
+/* Справочник на узком экране */
+.guide-page .doc tbody th[scope="row"] { background: transparent; color: var(--text); }
+.guide-page .doc tbody tr:last-child th { border-bottom: 0; }
+
+@media (max-width: 760px) {
+  .guide-page .header .wrap { height: 58px; gap: 12px; }
+  .guide-page .header .btn-sm { display: inline-flex; min-height: 42px; align-items: center; padding: 8px 14px; }
+  .guide-page .brand img { width: 32px; height: 32px; }
+  .guide-page .brand span { line-height: 1.15; }
+  .guide-page .brand small { margin-top: 3px; }
+
+  .guide-page .doc { padding: 24px 0 46px; }
+  .guide-page .doc h1 { font-size: clamp(1.7rem, 6vw, 2.25rem); }
+  .guide-page .doc .back { margin-bottom: 16px; }
+  .guide-page .doc .toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .guide-page .doc .toc a { display: flex; align-items: center; min-height: 44px; padding: 7px 10px; border-radius: 12px; line-height: 1.3; }
+  .guide-page .doc :is(ul, ol) { padding-inline-start: 22px; }
+  .guide-page .doc li + li { margin-top: 7px; }
+
+  .guide-page .doc .table-wrap { overflow: visible; border: 0; }
+  .guide-page .doc table { display: block; min-width: 0; font-size: .94rem; }
+  .guide-page .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guide-page .doc tbody { display: grid; gap: 10px; }
+  .guide-page .doc tbody tr {
+    display: block;
+    padding: 13px 15px;
+    border: 1px solid var(--stroke-2);
+    border-radius: var(--radius-sm);
+    background: var(--glass);
+  }
+  .guide-page .doc tbody th[scope="row"] { display: block; border: 0; padding: 0 0 8px; line-height: 1.35; }
+  .guide-page .doc tbody td {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 9px;
+    padding: 7px 0 0;
+    border: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .guide-page .doc tbody td::before { content: attr(data-label); content: attr(data-label) / ""; color: #b7b4ca; font-size: .85rem; }
+}
