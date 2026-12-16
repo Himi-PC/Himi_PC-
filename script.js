@@ -1,43 +1,76 @@
-// Himi — сайт. Без внешних библиотек и счётчиков.
+// Навигация и иллюстрация голосовых команд на сайте Himi PC.
 (() => {
-  // --- мобильное меню
-  const btn = document.getElementById("menuBtn");
+  const menuButton = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
-  if (btn && nav) {
-    btn.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
+  if (menuButton && nav) {
+    const setMenu = open => {
+      nav.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+    };
+    document.documentElement.classList.add("menu-ready");
+    menuButton.addEventListener("click", () => {
+      setMenu(menuButton.getAttribute("aria-expanded") === "false");
     });
-    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }));
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    window.matchMedia("(max-width: 820px)").addEventListener("change", () => setMenu(false));
   }
 
-  // --- плавное появление блоков при прокрутке
-  const items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    items.forEach(el => io.observe(el));
-  } else {
-    items.forEach(el => el.classList.add("in"));
+  const messages = document.getElementById("scenario-messages");
+  if (messages) {
+    const openMessages = () => {
+      if (location.hash === "#scenario-messages") messages.open = true;
+    };
+    document.querySelectorAll('a[href="#scenario-messages"]').forEach(link => {
+      link.addEventListener("click", () => { messages.open = true; });
+    });
+    window.addEventListener("hashchange", openMessages);
+    openMessages();
   }
 
-  // --- год в подвале
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // --- окно программы на первом экране: живой диалог, как в настоящем Himi PC.
-  // Команда «произносится» (печатается в поле ввода), шар-статус переключается на «Распознаю…»,
-  // затем реплика уходит в чат и Хими отвечает.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.remove("pending");
+        reveal.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px -24px 0px" });
+    for (const element of document.querySelectorAll(".reveal")) {
+      if (element.getBoundingClientRect().top <= window.innerHeight) continue;
+      element.classList.add("pending");
+      reveal.observe(element);
+    }
+  }
+
+  const hologram = document.querySelector(".voice-visual");
+  if (hologram && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      hologram.classList.toggle("in-view", entry.isIntersecting);
+    }).observe(hologram);
+  }
+
   const chat = document.getElementById("chat");
   const input = document.getElementById("awInput");
   const status = document.getElementById("awStatus");
   const statusText = document.getElementById("awStatusText");
-  if (!chat || !input) return;
+  const toggle = document.getElementById("demoToggle");
+  if (!chat || !input || !status || !statusText || !toggle || !("IntersectionObserver" in window)) return;
 
+  const appWindow = chat.closest(".app-window");
+  const placeholder = input.textContent;
+  const MAX_MESSAGES = 4;
   const dialog = [
     ["Хими, запусти дедлок", "Запускаю Deadlock."],
     ["Хими, таймер на 5 минут", "Таймер на 5 мин. запущен."],
@@ -47,10 +80,6 @@
     ["Хими, что такое чёрная дыра?", "Область, где гравитация так сильна, что даже свет не может её покинуть."],
     ["Хими, сколько осталось?", "Осталось 3 мин. 12 сек."],
   ];
-  const PLACEHOLDER = input.textContent;
-  const MAX_MESSAGES = 5;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-
   const add = (who, text) => {
     // Как в чате Хими: подпись «Хими» с огоньком над её ответом, свои реплики — справа
     const el = document.createElement("div");
@@ -66,41 +95,62 @@
     chat.appendChild(el);
     while (chat.children.length > MAX_MESSAGES) chat.firstElementChild.remove();
   };
-  const setStatus = (busy) => {
-    if (!status) return;
-    status.classList.toggle("busy", busy);
-    statusText.textContent = busy ? "Распознаю…" : "Слушаю";
-  };
-  const resetInput = () => { input.className = "aw-placeholder"; input.textContent = PLACEHOLDER; };
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    dialog.slice(0, 3).forEach(([q, a]) => { add("user", q); add("himi", a); });
-    return;
+  function* play() {
+    yield 1200;
+    for (let index = 2; ; index = (index + 1) % dialog.length) {
+      const [question, answer] = dialog[index];
+      input.className = "aw-typing";
+      input.textContent = "";
+      for (const letter of question) {
+        input.textContent += letter;
+        yield 34;
+      }
+      status.classList.add("busy");
+      statusText.textContent = "Распознаю…";
+      yield 390;
+      input.className = "aw-placeholder";
+      input.textContent = placeholder;
+      add("user", question);
+      yield 520;
+      status.classList.remove("busy");
+      statusText.textContent = "Слушаю";
+      add("himi", answer);
+      yield 2500;
+    }
   }
 
-  // Окно сразу открывается с началом разговора — пустой чат на первом экране выглядит незаконченно
-  const PREFILLED = 2;
-  dialog.slice(0, PREFILLED).forEach(([q, a]) => { add("user", q); add("himi", a); });
-
-  let running = false;
-  const play = async () => {
-    for (let round = 0; ; round++) {
-      for (const [q, a] of round === 0 ? dialog.slice(PREFILLED) : dialog) {
-        input.className = "aw-typing";
-        input.textContent = "";
-        for (const ch of q) { input.textContent += ch; await wait(42); }
-        setStatus(true);
-        await wait(450);
-        resetInput();
-        add("user", q);
-        await wait(650);
-        setStatus(false);
-        add("himi", a);
-        await wait(2100);
-      }
+  const animation = play();
+  let onScreen = false;
+  let paused = false;
+  let timer;
+  let delay = animation.next().value;
+  const syncPlayback = () => {
+    toggle.hidden = reducedMotion.matches;
+    const playing = onScreen && !document.hidden && !paused && !reducedMotion.matches;
+    appWindow.classList.toggle("playing", playing);
+    if (!playing) {
+      clearTimeout(timer);
+      timer = undefined;
+    } else if (timer === undefined) {
+      timer = setTimeout(() => {
+        timer = undefined;
+        delay = animation.next().value;
+        syncPlayback();
+      }, delay);
     }
   };
-  new IntersectionObserver(e => {
-    if (e[0].isIntersecting && !running) { running = true; play(); }
-  }).observe(chat);
+
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    toggle.textContent = paused ? "Продолжить" : "Пауза";
+    syncPlayback();
+  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  reducedMotion.addEventListener("change", syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    syncPlayback();
+  }).observe(appWindow);
+  syncPlayback();
 })();

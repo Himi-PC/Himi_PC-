@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Himi PC — голосовой ассистент для компьютера</title>
   <meta name="description" content="Himi PC — голосовой ассистент для Windows: управляет компьютером, играми из Steam, OBS и Twitch. Речь распознаётся прямо на вашем ПК.">
-  <meta name="theme-color" content="#08080F">
+  <meta name="theme-color" content="#0b0910">
   <link rel="icon" href="assets/logo.ico">
-  <link rel="stylesheet" href="style.css?v=20261112">
+  <link rel="stylesheet" href="style.css?v=20261216-7">
 </head>
-<body>
+<body class="landing">
 <a class="skip" href="#main">К содержанию</a>
 <div class="glow" aria-hidden="true"></div>
 
@@ -38,45 +38,60 @@
   <!-- ============ первый экран ============ -->
   <section class="hero" id="top">
     <div class="wrap">
-      <div>
-        <div class="badge">Windows 10 / 11 · версия 1.1.1</div>
-        <h1>Скажите <span class="grad">«Хими»</span> — и компьютер сделает остальное</h1>
+      <div class="hero-copy">
+        <div class="badge">Windows 10 / 11 · версия 1.1.2</div>
+        <h1>Скажите <span class="grad">«Хими»</span>.<br> Компьютер услышит.</h1>
         <p class="lead">Голосовой ассистент, который запускает игры и программы, управляет музыкой, OBS и Twitch-каналом, ставит таймеры поверх игры и отвечает на вопросы. Речь распознаётся прямо на вашем ПК.</p>
         <div class="hero-actions">
-          <a class="btn" href="#download">Скачать · бесплатно</a>
-          <a class="btn btn-ghost" href="#pricing">Тарифы</a>
+          <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.2.exe" download>Скачать для Windows</a>
+          <a class="btn btn-ghost" href="#discover">Посмотреть возможности</a>
         </div>
-        <p class="hero-note">Бесплатный тариф без ограничений по времени. Регистрация не нужна.</p>
+        <p class="hero-note">Windows x64 · 482 МБ · базовые команды без регистрации</p>
       </div>
-      <!-- Окно программы: как Himi PC выглядит на самом деле (новый интерфейс, client/ui_web) -->
-      <div class="app-window" role="img" aria-label="Окно программы Himi PC: пример диалога с голосовыми командами">
-        <div class="aw-title">
-          <img src="assets/logo_64.png" alt=""><span class="aw-name">Himi PC</span>
-          <span class="aw-controls" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span>
+      <div class="hero-stage">
+        <div class="hero-halo" aria-hidden="true">
+          <span class="hero-ring"></span>
+          <span class="hero-ring hero-ring-blue"></span>
         </div>
-        <div class="aw-body">
-          <aside class="aw-side" aria-hidden="true">
-            <div class="aw-brand"><img src="assets/logo_64.png" alt=""><span>Himi PC<small>голосовой ассистент</small></span></div>
-            <div class="aw-menu">
-              <span><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</span>
-              <span class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Чат</span>
-              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</span>
-              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Настройки</span>
-            </div>
-            <div class="aw-status" id="awStatus"><span class="aw-dot"></span><span id="awStatusText">Слушаю</span></div>
-          </aside>
-          <div class="aw-main">
-            <div class="aw-head" aria-hidden="true">
-              <b>Чат</b>
-              <span class="aw-chip neon">ИИ: 37 из 1000</span>
-              <span class="aw-chip">Платный</span>
-            </div>
-            <div class="aw-chat" id="chat" aria-hidden="true"></div>
-            <div class="aw-input" aria-hidden="true">
-              <span id="awInput" class="aw-placeholder">Напишите команду… или скажите «Хими, …»</span>
-              <span class="aw-send">➤</span>
+        <!-- Окно программы: как Himi PC выглядит на самом деле (новый интерфейс, client/ui_web) -->
+        <div class="app-window" role="img" aria-label="Окно программы Himi PC: пример диалога с голосовыми командами">
+          <div class="aw-title">
+            <img src="assets/logo_64.png" alt=""><span class="aw-name">Himi PC</span>
+            <span class="aw-controls" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span>
+          </div>
+          <div class="aw-body">
+            <aside class="aw-side" aria-hidden="true">
+              <div class="aw-brand"><img src="assets/logo_64.png" alt=""><span>Himi PC<small>голосовой ассистент</small></span></div>
+              <div class="aw-menu">
+                <span><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</span>
+                <span class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Чат</span>
+                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Кабинет</span>
+                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Настройки</span>
+              </div>
+              <div class="aw-status" id="awStatus"><span class="aw-dot"></span><span id="awStatusText">Слушаю</span></div>
+            </aside>
+            <div class="aw-main">
+              <div class="aw-head" aria-hidden="true">
+                <b>Чат</b>
+                <span class="aw-chip neon">ИИ: 37 из 1000</span>
+                <span class="aw-chip">Платный</span>
+              </div>
+              <div class="aw-chat" id="chat" aria-hidden="true">
+                <div class="msg user"><p>Хими, запусти дедлок</p></div>
+                <div class="msg himi"><i>Хими</i><p>Запускаю Deadlock.</p></div>
+                <div class="msg user"><p>Хими, таймер на 5 минут</p></div>
+                <div class="msg himi"><i>Хими</i><p>Таймер на 5 мин. запущен.</p></div>
+              </div>
+              <div class="aw-input" aria-hidden="true">
+                <span id="awInput" class="aw-placeholder">Напишите команду… или скажите «Хими, …»</span>
+                <span class="aw-send">➤</span>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="demo-caption">
+          <span>Демонстрация интерфейса Himi PC</span>
+          <button type="button" class="demo-toggle" id="demoToggle" hidden>Пауза</button>
         </div>
       </div>
     </div>
@@ -91,18 +106,149 @@
         <p>Большинство команд выполняются мгновенно и без интернета — Хими не ждёт облако, чтобы сделать громче.</p>
       </div>
       <div class="grid grid-3">
-        <article class="card feature reveal"><div class="icon">🎮</div><h3>Игры и программы</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🎮</div><h3>Игры и программы</h3>
           <p>«Запусти доту», «открой дискорд» — Хими найдёт игру в библиотеке Steam или любую программу из меню «Пуск».</p></article>
-        <article class="card feature cyan reveal"><div class="icon">🎵</div><h3>Музыка и видео</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">🎵</div><h3>Музыка и видео</h3>
           <p>«Включи фильм Брат», «включи видео про котиков» — Хими сама найдёт и запустит. Пауза, треки, громкость, «моя волна» в Яндекс Музыке.</p></article>
-        <article class="card feature pink reveal"><div class="icon">⏱</div><h3>Таймеры поверх игры</h3>
+        <article class="card feature pink timed-feature reveal"><div class="timer-preview" aria-hidden="true"><span>04:58</span></div><div class="icon" aria-hidden="true">⏱</div><h3>Таймеры поверх игры</h3>
           <p>Отсчёт в углу экрана поверх игр, клики проходят сквозь него. «Сколько осталось?» — ответит голосом.</p></article>
-        <article class="card feature reveal"><div class="icon">💬</div><h3>Умные ответы</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">💬</div><h3>Умные ответы</h3>
           <p>На платных тарифах Хими отвечает на любые вопросы и помнит последние реплики разговора.</p></article>
-        <article class="card feature cyan reveal"><div class="icon">📁</div><h3>Файлы и сайты</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">📁</div><h3>Файлы и сайты</h3>
           <p>Создать папку или файл на рабочем столе, найти папку по всему диску, открыть сайт, загуглить, сделать скриншот.</p></article>
-        <article class="card feature pink reveal"><div class="icon">🫶</div><h3>Поддержка в игре</h3>
+        <article class="card feature pink reveal"><div class="icon" aria-hidden="true">🫶</div><h3>Поддержка в игре</h3>
           <p>Если вы кричите в микрофон, Хими скажет пару спокойных слов. Включается в настройках — по желанию.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="discover" id="discover" aria-labelledby="discover-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="discover-title">Из голосовой команды — в действие</h2>
+        <p>Проверьте сообщения, узнайте, кто написал на почту, или смените сцену в OBS. Всё это можно сделать голосом, пока вы заняты другим.</p>
+      </div>
+      <div class="integration-grid">
+        <article class="integration integration-telegram reveal">
+          <div class="integration-copy">
+            <h3>Telegram</h3>
+            <p>Хими озвучит новые сообщения в личных чатах. Продиктуйте ответ, и она уточнит, кому и что отправить.</p>
+            <a href="#scenario-messages">Команды и подключение</a>
+          </div>
+          <div class="integration-art" aria-hidden="true">
+            <div class="preview-card">
+              <span class="preview-label">Telegram</span>
+              <div class="preview-line"><b>Петя</b><span>Во сколько начнём?</span></div>
+              <div class="preview-reply">Буду через 5 минут</div>
+            </div>
+          </div>
+        </article>
+        <article class="integration integration-mail reveal">
+          <div class="integration-copy">
+            <h3>Почта</h3>
+            <p>Хими скажет, сколько новых писем, от кого они и о чём. Письма останутся непрочитанными.</p>
+            <a href="#scenario-messages">Команды и подключение</a>
+          </div>
+          <div class="integration-art" aria-hidden="true">
+            <div class="preview-card">
+              <span class="preview-label">Новые письма</span>
+              <div class="preview-line"><b>Команда</b><span>Повестка на завтра</span></div>
+              <div class="preview-line"><b>Анна</b><span>Материалы к встрече</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="integration integration-obs reveal">
+          <div class="integration-copy">
+            <h3>OBS Studio</h3>
+            <p>Начните запись, смените сцену или сохраните удачный момент, даже когда игра открыта на весь экран.</p>
+            <a href="#streamers">Возможности для стрима</a>
+          </div>
+          <div class="integration-art" aria-hidden="true">
+            <div class="preview-card">
+              <span class="preview-label"><span class="live-dot"></span> Запись</span>
+              <div class="preview-scene"></div>
+              <div class="preview-line"><b>Сцена</b><span>Игра</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="command-catalog" id="commands">
+        <div class="section-head reveal">
+          <h2>Что можно попросить у Хими</h2>
+          <p>Выберите задачу, чтобы увидеть примеры фраз и узнать, что для них нужно.</p>
+        </div>
+
+        <div class="catalog-list">
+          <details class="catalog-item" id="scenario-messages">
+            <summary><span>Telegram, почта и Discord</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, что мне написали в телеге?»</dt><dd>Озвучит последнее непрочитанное сообщение из нескольких чатов. «Ответь Пете, буду через 5 минут» подготовит ответ к отправке. Хими отправит его после подтверждения. Требуются подключение Telegram и тариф «Платный» или «Стример».</dd></div>
+              <div><dt>«Хими, что в почте?»</dt><dd>Назовёт отправителей и темы новых писем. Подключите ящик в настройках. Чтение почты доступно на бесплатном тарифе.</dd></div>
+              <div><dt>«Хими, выключи микрофон в дискорде»</dt><dd>Переключит микрофон. Можно также управлять звуком Discord. Сначала назначьте горячие клавиши в Discord. Доступно с «Платного».</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>Игры, программы и профили</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, запусти кс»</dt><dd>Откроет игру из библиотеки Steam. Также ищет установленные игры из других лаунчеров и программы Windows, например CapCut или OBS.</dd></div>
+              <div><dt>«Хими, открой стим и дискорд»</dt><dd>Разберёт несколько простых команд в одной фразе. Для постоянного набора действий можно настроить свой профиль и сказать «Хими, режим работа». Профили доступны с «Платного».</dd></div>
+              <div><dt>«Хими, включи игровой режим»</dt><dd>Переключит схему питания и закроет часть фоновых приложений. Поддержку голосом во время игры можно включить отдельно.</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>Таймеры, будильники и напоминания</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, таймер на десять минут»</dt><dd>Покажет отсчёт поверх игры и озвучит окончание. В любой момент можно спросить, сколько осталось.</dd></div>
+              <div><dt>«Хими, напомни завтра в шесть вечера позвонить маме»</dt><dd>Запланирует напоминание. Можно спросить, что запланировано, или отменить напоминание голосом.</dd></div>
+              <div><dt>«Хими, будильник на семь тридцать по будням»</dt><dd>Настроит повтор по будням. Пока компьютер бодрствует, будильник можно остановить или отложить голосом.</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>ИИ, перевод и тексты</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, почему небо голубое?»</dt><dd>Ответит голосом. После входа в аккаунт можно попробовать ИИ на бесплатном тарифе. В «Своём ИИ» можно подключить собственный ключ поддерживаемого сервиса.</dd></div>
+              <div><dt>«Хими, перепиши это покороче»</dt><dd>Выделите фрагмент в Word или чате, и Хими заменит его отредактированным текстом. Также можно исправлять ошибки или переводить выделенное. Доступно с «Плюса».</dd></div>
+              <div><dt>«Хими, напиши поздравление коллеге»</dt><dd>Подготовит текст и вставит его в поле, где стоит курсор. С «Платного» доступна и обычная диктовка командой «напечатай…».</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>Музыка, видео, погода и поиск</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, моя волна»</dt><dd>Откроет Яндекс Музыку. Пауза, переключение треков, громкость и управление вкладками браузера доступны на бесплатном тарифе.</dd></div>
+              <div><dt>«Хими, включи видео про котиков»</dt><dd>Запустит поиск видео. С «Платного» доступны поиск в интернете, поиск музыки и фильмов по названию и открытие канала Twitch по нику.</dd></div>
+              <div><dt>«Хими, какая завтра погода в Казани?»</dt><dd>Озвучит прогноз. Погода доступна бесплатно, для неё нужен интернет.</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>Файлы, окна и состояние Windows</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, создай папку Проекты»</dt><dd>Создаст папку на рабочем столе. Можно создавать файлы, находить папки по названию, делать скриншоты и открывать калькулятор.</dd></div>
+              <div><dt>«Хими, что грузит комп?»</dt><dd>Покажет, какие приложения занимают больше всего памяти. Также можно спросить о состоянии ПК, очистить временные файлы, погасить монитор или заблокировать Windows.</dd></div>
+              <div><dt>«Хими, переключись на хром»</dt><dd>Выведет окно на передний план. С «Платного» можно также сворачивать и закрывать окна по названию и проверять скопированные ссылки на признаки подделки.</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>OBS, Twitch и донаты</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>«Хими, смени сцену на отошёл»</dt><dd>Переключит сцену в подключённом OBS. Можно запустить эфир, начать запись или сохранить момент из буфера повтора.</dd></div>
+              <div><dt>«Хими, сделай клип на твиче»</dt><dd>Создаст клип и скопирует ссылку. Хими также может писать в чат, выдавать таймауты и модерировать чат после подключения Twitch.</dd></div>
+              <div><dt>«Хими, глуши донаты в играх»</dt><dd>Приглушит звук алертов во время игры. Интеграции OBS и Twitch и управление донатами входят в тариф «Стример».</dd></div>
+            </dl>
+          </details>
+          <details class="catalog-item">
+            <summary><span>Голос, характер и внешний вид</span></summary>
+            <dl class="catalog-examples">
+              <div><dt>Микрофон и кодовое слово</dt><dd>Настройте чувствительность, шумоподавление, режим слуха, имя для обращения и запуск вместе с Windows. Выбор из двух базовых голосов доступен бесплатно.</dd></div>
+              <div><dt>«Хими, будь дворецким»</dt><dd>Меняет характер ответов. С «Плюса» доступны дополнительные характеры, голоса, темы, акцентный цвет и образы Хими, например «Кольца» и «Пульсар».</dd></div>
+            </dl>
+          </details>
+        </div>
+
+        <div class="catalog-cta reveal">
+          <div><h3>Попробуйте первую команду</h3><p>Базовые голосовые команды доступны бесплатно, без регистрации.</p></div>
+          <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.2.exe" download>Скачать для Windows</a>
+        </div>
       </div>
     </div>
   </section>
@@ -115,14 +261,24 @@
         <h2>Просто говорите</h2>
         <p>Кодовое слово «Хими» — и команда. Можно в два шага: «Хими»… пауза… «громче».</p>
       </div>
-      <ul class="cmd-list">
-        <li class="reveal"><code>«Хими, запусти кс»</code><span>игра из Steam</span></li>
-        <li class="reveal"><code>«Хими, таймер на 10 минут»</code><span>отсчёт поверх игры</span></li>
-        <li class="reveal"><code>«Хими, сделай клип»</code><span>клип на Twitch</span></li>
-        <li class="reveal"><code>«Хими, что такое чёрная дыра?»</code><span>ответ ИИ голосом</span></li>
-        <li class="reveal"><code>«Хими, смени сцену на отошёл»</code><span>сцена в OBS</span></li>
-        <li class="reveal"><code>«Хими, моя волна»</code><span>Яндекс Музыка</span></li>
-      </ul>
+      <div class="voice-showcase">
+        <div class="voice-visual" aria-hidden="true">
+          <div class="voice-grid"></div>
+          <div class="voice-projector"></div>
+          <div class="voice-orbit orbit-upper"></div>
+          <div class="voice-orbit orbit-lower"></div>
+          <div class="voice-orb"></div>
+          <div class="voice-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ul class="cmd-list">
+          <li class="reveal"><code>«Хими, запусти кс»</code><span>игра из Steam</span></li>
+          <li class="reveal"><code>«Хими, таймер на 10 минут»</code><span>отсчёт поверх игры</span></li>
+          <li class="reveal"><code>«Хими, сделай клип»</code><span>клип на Twitch</span></li>
+          <li class="reveal"><code>«Хими, что такое чёрная дыра?»</code><span>ответ ИИ голосом</span></li>
+          <li class="reveal"><code>«Хими, смени сцену на отошёл»</code><span>сцена в OBS</span></li>
+          <li class="reveal"><code>«Хими, моя волна»</code><span>Яндекс Музыка</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -135,13 +291,13 @@
         <p>Хими управляет трансляцией голосом, пока вы играете: без альт-табов и лишних кнопок.</p>
       </div>
       <div class="grid grid-2">
-        <article class="card feature reveal"><div class="icon">🎥</div><h3>OBS Studio</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🎥</div><h3>OBS Studio</h3>
           <p>Запуск и остановка стрима и записи, смена сцен по названию: «смени сцену на отошёл».</p></article>
-        <article class="card feature cyan reveal"><div class="icon">🟣</div><h3>Twitch</h3>
+        <article class="card feature cyan reveal"><div class="icon" aria-hidden="true">🟣</div><h3>Twitch</h3>
           <p>Клипы одной фразой, бан и таймаут, сообщения в чат, автомодерация мата, оскорблений, флуда и капса.</p></article>
-        <article class="card feature pink reveal"><div class="icon">🔕</div><h3>Донаты</h3>
+        <article class="card feature pink reveal"><div class="icon" aria-hidden="true">🔕</div><h3>Донаты</h3>
           <p>«Заглуши донаты» — звук алертов DonationAlerts, StreamElements и других выключается, анимация остаётся. Может делать это сам, пока идёт игра.</p></article>
-        <article class="card feature reveal"><div class="icon">🧠</div><h3>3000 ИИ-запросов</h3>
+        <article class="card feature reveal"><div class="icon" aria-hidden="true">🧠</div><h3>3000 ИИ-запросов</h3>
           <p>В три раза больше запросов к ИИ и повышенный лимит частоты — для долгих эфиров.</p></article>
       </div>
     </div>
@@ -175,15 +331,31 @@
         <article class="card plan reveal">
           <h3>Бесплатный</h3>
           <div class="price">0 ₽</div>
-          <div class="period">навсегда, без регистрации</div>
+          <div class="period">навсегда, без оплаты</div>
           <ul>
             <li>Громкость, таймер, скриншот, калькулятор</li>
-            <li>Запуск игр из Steam</li>
+            <li>Любые программы и игры из Steam</li>
+            <li>Игровой режим, состояние и очистка ПК</li>
             <li>Плеер: пауза и треки</li>
-            <li>Вкладки браузера</li>
-            <li>Файлы и папки на рабочем столе</li>
+            <li>Chrome: вкладки и сайты</li>
+            <li>ИИ на пробу: 15 ответов в месяц (после входа по почте)</li>
+            <li>Свой ИИ: ключ ChatGPT, Claude, Gemini</li>
+            <li>2 голоса: женский и мужской</li>
           </ul>
           <a class="btn btn-ghost" href="#download">Скачать</a>
+        </article>
+        <article class="card plan plus reveal">
+          <h3>Плюс</h3>
+          <div class="price">199 ₽ <small>/ 30 дней</small></div>
+          <div class="period">разовый платёж</div>
+          <ul>
+            <li>Всё из бесплатного</li>
+            <li>ИИ на каждый день — 300 запросов</li>
+            <li>Тексты в любое окно: переписать, исправить ошибки, перевести</li>
+            <li>Письмо, пост, поздравление — голосом прямо в Word или чат</li>
+            <li>Все 5 голосов, темы и образ Хими</li>
+          </ul>
+          <a class="btn btn-ghost" href="#how">Как подключить</a>
         </article>
         <article class="card plan pro reveal">
           <span class="tag">Популярный</span>
@@ -191,12 +363,14 @@
           <div class="price">490 ₽ <small>/ 30 дней</small></div>
           <div class="period">разовый платёж</div>
           <ul>
-            <li>Всё из бесплатного</li>
-            <li>ИИ: ответы на любые вопросы — 1000 запросов</li>
-            <li>Память разговора</li>
-            <li>Любые программы, сайты и поиск</li>
-            <li>YouTube, Twitch, VK, Telegram</li>
-            <li>Музыка и фильмы, профили «работа / отдых / игры»</li>
+            <li>Всё из «Плюса»</li>
+            <li>ИИ: свободные ответы — 1000 запросов</li>
+            <li>Работа в программах: окна, диктовка</li>
+            <li>Telegram: прочитать и ответить голосом</li>
+            <li>Discord: микрофон и звук</li>
+            <li>Поиск в интернете, каналы Twitch, видео на YouTube</li>
+            <li>Фильмы и музыка</li>
+            <li>Защита: проверка ссылок на обман</li>
           </ul>
           <a class="btn" href="#how">Как подключить</a>
         </article>
@@ -210,6 +384,7 @@
             <li>OBS: стрим, запись, сцены</li>
             <li>Twitch: клипы, баны, чат, автомодерация</li>
             <li>Глушение донатов, в том числе в играх</li>
+            <li>Больше запросов в минуту</li>
           </ul>
           <a class="btn btn-ghost" href="#how">Как подключить</a>
         </article>
@@ -217,9 +392,9 @@
       <div class="card packs reveal">
         <div>
           <h3>Пакет ИИ-запросов</h3>
-          <p class="muted m-0">+100 запросов сверх месячного лимита. Не сгорают в конце месяца и тратятся после основного лимита.</p>
+          <p class="muted m-0">+100 запросов к ИИ, когда лимит тарифа закончился. Не сгорают с концом срока и тратятся после лимита тарифа.</p>
         </div>
-        <div><div class="muted">на «Платном»</div><div class="price">100 ₽</div></div>
+        <div><div class="muted">на «Плюсе» и «Платном»</div><div class="price">100 ₽</div></div>
         <div><div class="muted">на «Стримере»</div><div class="price">150 ₽</div></div>
       </div>
       <div class="pay-methods reveal" aria-label="Способы оплаты">
@@ -232,7 +407,6 @@
   <section id="how">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Порядок получения услуги</div>
         <h2>Как подключить тариф</h2>
         <p>Услуга — доступ к функциям программы Himi PC на 30 дней. Предоставляется в электронном виде, доставки нет.</p>
       </div>
@@ -249,12 +423,12 @@
   <section class="download" id="download">
     <div class="wrap">
       <div class="card reveal">
-        <div class="dl-icon" aria-hidden="true">⬇</div>
+        <img class="dl-icon" src="assets/logo_160.png" alt="" width="80" height="80" loading="lazy">
         <div>
           <h2 class="mb-tight">Himi PC для Windows</h2>
-          <p class="meta">Версия 1.1.1 · установщик 482 МБ · всё нужное уже внутри: ничего не придётся докачивать с других сайтов</p>
+          <p class="meta">Версия 1.1.2 · Windows 10 и 11 (64-бит) · установщик .exe, 482 МБ</p>
         </div>
-        <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.1.exe" download>Скачать Himi PC</a>
+        <a class="btn" href="https://himi-pc.duckdns.org/downloads/HimiPC-Setup-1.1.2.exe" download>Скачать</a>
       </div>
       <div class="grid grid-2 sysreq">
         <div class="card reveal">
@@ -269,10 +443,11 @@
         <div class="card reveal">
           <h3>Что нужно знать</h3>
           <ul>
+            <li>Скачайте и запустите HimiPC-Setup-1.1.2.exe. Для базовых команд достаточно выбрать микрофон.</li>
             <li>Права администратора не нужны</li>
             <li>«Точный слух» скачивается кнопкой в настройках — только с сервера Himi</li>
             <li>Обновления подписаны: подменить их нельзя</li>
-            <li>Интернет нужен только для ИИ и входа в аккаунт</li>
+            <li>Для базовых команд Windows интернет не нужен. Он нужен для онлайн-сервисов, например почты, Telegram, ИИ и погоды.</li>
           </ul>
         </div>
       </div>
@@ -283,12 +458,11 @@
   <section id="faq">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Вопросы</div>
         <h2>Частые вопросы</h2>
       </div>
       <div class="faq">
         <details class="reveal"><summary>Хими постоянно слушает микрофон — это безопасно?</summary>
-          <p>Да. Речь распознаётся на вашем компьютере, звук никуда не отправляется и не сохраняется. В интернет уходит только текст вопросов к ИИ (на бесплатном тарифе — до 15 в месяц).</p></details>
+          <p>Да. Речь распознаётся на вашем компьютере, звук никуда не отправляется и не сохраняется. В интернет уходит только то, что нужно для команды, которую вы дали: текст вопросов к ИИ и текст для «Текстов в окно» — на сервер Himi; название города — в сервис погоды Open-Meteo; вопросы к «Своему ИИ» — напрямую в выбранный вами сервис; сообщения Telegram и Twitch — напрямую в эти сервисы, если вы их подключили. Если вы подключили свою почту, Хими только читает непрочитанные письма прямо с вашего ПК: они не уходят ни на сервер Himi, ни в ИИ. Подробно — в <a href="privacy.html">политике обработки данных</a>.</p></details>
         <details class="reveal"><summary>Хими плохо слышит или не реагирует на имя</summary>
           <p>Чаще всего дело в выбранном микрофоне и чувствительности — это настраивается за 2 минуты. Имя нужно говорить в начале фразы: «Хими, открой ютуб». Пошагово, с настройками для игры, стрима, съёмки и слабого ПК — в <a href="guide.html">инструкции</a>.</p></details>
         <details class="reveal"><summary>Спишутся ли деньги автоматически через месяц?</summary>
@@ -296,9 +470,9 @@
         <details class="reveal"><summary>Можно ли вернуть деньги?</summary>
           <p>Да. Если тариф не заработал по нашей вине — вернём полностью. Если вы передумали — вернём стоимость неиспользованных дней тарифа и неиспользованные пакеты запросов. Напишите на почту поддержки из раздела «Контакты», ответим в течение 10 рабочих дней. Подробно — в <a href="terms.html#refund">пользовательском соглашении</a>.</p></details>
         <details class="reveal"><summary>Антивирус ругается на установщик</summary>
-          <p>Новые программы без большой истории иногда вызывают ложные срабатывания. Скачивайте Himi PC только с этого сайта и сверяйте контрольную сумму SHA-256, указанную рядом с кнопкой «Скачать».</p></details>
+          <p>Новые программы без большой истории иногда вызывают ложные срабатывания. Скачивайте Himi PC только с этого сайта.</p></details>
         <details class="reveal"><summary>Работает ли без интернета?</summary>
-          <p>Основные команды — да: распознавание речи и управление компьютером работают офлайн. Голос Хими тоже работает без сети. Интернет нужен для входа в аккаунт, ответов ИИ, поиска и Twitch.</p></details>
+          <p>Основные команды — да: распознавание речи и управление компьютером работают офлайн. Голос Хими тоже работает без сети. Интернет нужен для входа в аккаунт, ответов ИИ, погоды, поиска и Twitch.</p></details>
         <details class="reveal"><summary>Какие игры понимает Хими?</summary>
           <p>Любую игру из вашей библиотеки Steam и любую программу из меню «Пуск» или Microsoft Store — по названию, даже если сказать его по-русски или не совсем точно: «запусти капкут», «открой фотошоп».</p></details>
       </div>
@@ -309,7 +483,6 @@
   <section class="contacts" id="contacts">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Контакты</div>
         <h2>Связаться с нами</h2>
       </div>
       <div class="card reveal">
@@ -348,6 +521,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261112"></script>
+<script src="script.js?v=20261216-5"></script>
 </body>
 </html>
